@@ -11,6 +11,13 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   timezone: '+07:00',
+    ssl:
+    process.env.DB_SSL === 'true' ||
+    (process.env.DB_SSL !== 'false' &&
+      process.env.DB_HOST &&
+      !['127.0.0.1', 'localhost'].includes(process.env.DB_HOST))
+      ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
+      : undefined,
 });
 
 async function testDatabaseConnection() {
