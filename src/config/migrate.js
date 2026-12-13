@@ -13,6 +13,13 @@ async function runMigrations() {
       password: process.env.DB_PASSWORD || '',
       multipleStatements: true,
       timezone: '+07:00',
+      ssl:
+        process.env.DB_SSL === 'true' ||
+        (process.env.DB_SSL !== 'false' &&
+          process.env.DB_HOST &&
+          !['127.0.0.1', 'localhost'].includes(process.env.DB_HOST))
+          ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
+          : undefined,
     });
 
     const schemaPath = path.join(__dirname, '..', '..', 'schema.sql');
